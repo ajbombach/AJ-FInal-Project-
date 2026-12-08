@@ -1,45 +1,63 @@
-<!DOCTYPE html>
-<!--
-  Author: YOUR NAME
-  GU username: YOUR-GU-USERNAME
-  Course: BMIS 235 - HTML-1
--->
+
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="YOUR NAME">
-
-    <!-- this is the title that shows up on the browser tab -->
-    <title>Hello World</title>
-
-    <style>
-        /* change these colors */
-        body {
-            background-color: #0b1d3a;
-            color: #f2f2f2;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartment Chore Board</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #e9f0ee; color: #17302c; max-width: 640px; margin: auto; padding: 20px; }
+  h1 { font-size: 2.2rem; margin-bottom: 4px; }
+  .chore { background: white; border: 2px solid #b9cbc6; border-radius: 8px; padding: 12px; margin: 10px 0; }
+  .chore b { display: block; margin-bottom: 8px; }
+  select, button { font: inherit; padding: 6px; margin-right: 8px; }
+</style>
 </head>
 <body>
-    <h1>Hello World!</h1>
-    <h2>A page about our home planet</h2>
+<h1>Apartment Chore Board</h1>
+<p>Your name is on it, you do it.</p>
+<div id="list"></div>
+<button id="rotate">Rotate turns</button>
 
-    <p>Earth is the <strong>third planet from the Sun</strong> and the only place we know of with life. From space it looks mostly blue, because water covers about 71% of its surface.</p>
+<script>
+// CHANGE THE NAMES AND CHORES HERE
+const names = ["Me", "Roommate 1", "Roommate 2", "Roommate 3", "Roommate 4", "Roommate 5"];
+const chores = ["Take out the trash", "Wash the dishes", "Clean bathroom 1", "Clean bathroom 2", "Mop the floors", "Wipe down the kitchen"];
 
-    <!-- Image: the file name here must match the file in the folder exactly -->
-    <img src="earth.jpg" alt="NASA photo of Earth from space, showing blue oceans, white clouds and brown land" width="400">
+let state = chores.map((c, i) => ({ who: i % names.length, done: false }));
+try { state = JSON.parse(localStorage.getItem("chores")) || state; } catch (e) {}
 
-    <p>Earth is about <em>4.5 billion years old</em>. It spins once a day, circles the Sun once a year, and carries about 8 billion people along for the ride.</p>
+function save() {
+  try { localStorage.setItem("chores", JSON.stringify(state)); } catch (e) {}
+}
 
-    <h2>Three facts about Earth</h2>
-    <ul>
-        <li>One trip around the Sun takes 365.25 days. That extra quarter day is why we have leap years.</li>
-        <li>The deepest known point in the ocean is about 11 kilometers down.</li>
-        <li>The Moon drifts away from Earth about 4 centimeters every year.</li>
-    </ul>
+function draw() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  chores.forEach((chore, i) => {
+    const item = state[i] || (state[i] = { who: 0, done: false });
+    const div = document.createElement("div");
+    div.className = "chore";
+    div.innerHTML = "<b>" + chore + "</b><select>" +
+      names.map((n, j) => "<option value='" + j + "'>" + n + "</option>").join("") +
+      "</select><label><input type='checkbox'> Done</label>";
+    const select = div.querySelector("select");
+    const box = div.querySelector("input");
+    select.value = item.who;
+    box.checked = item.done;
+    select.onchange = () => { item.who = Number(select.value); save(); };
+    box.onchange = () => { item.done = box.checked; save(); };
+    list.appendChild(div);
+  });
+}
 
-    <!-- Footer: fill in your name -->
-    <p>Built by YOUR NAME &middot; BMIS 235</p>
+document.getElementById("rotate").onclick = () => {
+  state.forEach(item => { item.who = (item.who + 1) % names.length; item.done = false; });
+  save();
+  draw();
+};
+
+draw();
+</script>
 </body>
 </html>
