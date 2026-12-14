@@ -60,7 +60,7 @@
 <div id="caffeineFeedback" aria-live="polite"></div>
 <div style="margin-top:18px"><h3 style="font-size:1rem;margin:0 0 5px">Caffeine impact timeline</h3><p class="sub" style="margin-bottom:8px">A rough sleep-timing awareness guide for each logged drink.</p><div class="impact-legend"><span class="legend-key"><i class="dot green"></i>Lower concern</span><span class="legend-key"><i class="dot yellow"></i>Possible concern</span><span class="legend-key"><i class="dot red"></i>Higher concern</span></div><div class="impact-scale" aria-hidden="true"></div><div class="task-meta">More time before bedtime ← &nbsp; Time between drink and bedtime &nbsp; → Less time</div><div id="impactChart" aria-live="polite"><div class="empty">Log a drink to see its timing on the chart.</div></div></div>
 <div style="margin-top:22px"><h3 style="font-size:1rem;margin:0 0 5px">Activity impact</h3><p class="sub" style="margin-bottom:10px">See possible effects to be aware of when a logged drink is followed by a scheduled activity.</p><div id="activityImpact" aria-live="polite"><div class="empty">Add activities and log a drink to see possible activity-related notices.</div></div></div>
-<div class="schedule-head"><h2>Today's caffeine log</h2><span class="count" id="caffeineCount">0 drinks</span></div>
+<div class="schedule-head"><h2>Caffeine history</h2><span class="count" id="caffeineCount">0 drinks</span></div>
 <div id="caffeineList"><div class="empty">No drinks logged yet.</div></div>
 <p class="links">Learn more: <a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/The-Effects-of-Caffeine-on-Kids-A-Parents-Guide.aspx" target="_blank" rel="noopener">American Academy of Pediatrics</a> · <a href="https://www.cdc.gov/school-nutrition/energy-drinks/index.html" target="_blank" rel="noopener">CDC</a></p>
 </section>
@@ -195,13 +195,13 @@ function renderTasks(){
  updateCaffeineFeedback();
 }
 function renderDrinks(){
- drinks.sort((a,b)=>a.time.localeCompare(b.time));$("caffeineCount").textContent=drinks.length+(drinks.length===1?" drink":" drinks");$("caffeineList").innerHTML="";
+ drinks.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));$("caffeineCount").textContent=drinks.length+(drinks.length===1?" drink":" drinks");$("caffeineList").innerHTML="";
  if(!drinks.length){$("caffeineList").innerHTML='<div class="empty">No drinks logged yet.</div>';updateCaffeineFeedback();return;}
  drinks.forEach(drink=>{
   const item=document.createElement("article");item.className="log-item";
   const time=document.createElement("div");time.className="task-time";time.textContent=formatTime(drink.time);
   const details=document.createElement("div"),title=document.createElement("div");title.className="task-title";title.textContent=drink.name;
-  const meta=document.createElement("div");meta.className="task-meta";meta.textContent=drink.mg===""?"Caffeine amount not entered":drink.mg+" mg caffeine";
+  const meta=document.createElement("div");meta.className="task-meta";meta.textContent=(drink.mg===""?"Caffeine amount not entered":drink.mg+" mg caffeine")+" · "+new Date(drink.date+"T12:00:00").toLocaleDateString([],{month:"short",day:"numeric"});
   const reason=document.createElement("div");reason.className="log-reason";
   let beforeBed=minutesFromTime(bedInput.value)-minutesFromTime(drink.time);if(beforeBed<0)beforeBed+=1440;
   if(ageInput.value&&Number(ageInput.value)<18){
