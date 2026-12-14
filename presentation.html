@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Daywell BMIS 235 final project presentation">
+<title>Daywell | BMIS 235 Final Project</title>
+<style>
+:root{--ink:#242629;--muted:#686d70;--accent:#b95735;--paper:#fff;--soft:#f1f0ee;--line:#26282a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{margin:0;background:#292b2d;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.slide{min-height:100svh;max-width:1440px;margin:0 auto;background:var(--paper);padding:6.5vh 7.5vw 7vh;display:flex;flex-direction:column;scroll-snap-align:start;position:relative}
+.topline{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:3px solid var(--line);padding-bottom:14px;margin-bottom:5.5vh}
+h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:0;font-weight:800}
+.name{font-size:clamp(1rem,2vw,1.55rem);font-weight:700;color:var(--muted);white-space:nowrap}
+.overview{display:grid;grid-template-columns:1.15fr .9fr;gap:6vw;align-items:center;flex:1}
+.prompt-list{display:grid;gap:3vh}
+.prompt{border-left:8px solid var(--accent);padding:4px 0 4px 24px}
+.prompt h2{font-size:clamp(1.15rem,2vw,1.55rem);color:var(--accent);margin:0 0 7px}
+.prompt p{font-size:clamp(1.35rem,2.8vw,2.25rem);font-style:italic;color:var(--muted);line-height:1.25;margin:0}
+.cards{display:grid;gap:22px}
+.nav-card{display:block;text-decoration:none;color:white;border-radius:20px;padding:30px 34px;min-height:190px;transition:transform .18s ease,filter .18s ease}
+.nav-card:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.nav-card.solution{background:var(--accent)}
+.nav-card.takeaways{background:#292b2d}
+.card-kicker{font-size:1.1rem;font-weight:700;opacity:.88}
+.nav-card h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:12px 0}
+.nav-card p{font-size:clamp(1.05rem,2vw,1.45rem);line-height:1.35;margin:0;max-width:440px;opacity:.92}
+.body-copy{font-size:clamp(1.3rem,2.6vw,2.1rem);line-height:1.48;max-width:1050px;margin:5vh 0 0}
+.body-copy.secondary{font-style:italic;color:var(--muted);margin-top:1.5vh}
+.back-home{align-self:flex-start;margin-top:auto;background:#242629;color:white;text-decoration:none;border-radius:13px;padding:17px 25px;font-size:1.35rem;font-weight:800}
+.back-home:hover{background:#414447}
+.solution-details{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:5vh}
+.detail{background:var(--soft);border-radius:17px;padding:24px}
+.detail h3{font-size:clamp(1.1rem,1.8vw,1.45rem);margin:0 0 9px}
+.detail p{font-size:clamp(.98rem,1.5vw,1.2rem);line-height:1.45;color:var(--muted);margin:0}
+.takeaway-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:2vh}
+.takeaway{background:var(--soft);border-radius:18px;padding:28px;min-height:260px}
+.takeaway h2{font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.2;margin:0 0 14px}
+.takeaway p{font-size:clamp(1.1rem,1.9vw,1.55rem);font-style:italic;color:var(--muted);line-height:1.4;margin:0}
+.controls{position:fixed;right:22px;bottom:18px;display:flex;gap:8px;z-index:5}
+.controls a{background:#fff;color:#252729;text-decoration:none;border-radius:999px;padding:10px 15px;font-weight:700;box-shadow:0 2px 12px #0002}
+.controls a:hover{background:#f1f0ee}
+@media(max-width:760px){
+ .slide{padding:34px 22px 80px;min-height:100svh}
+ .topline{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:30px}
+ .overview{grid-template-columns:1fr;gap:28px}
+ .prompt-list{gap:20px}.prompt{padding-left:16px;border-left-width:6px}
+ .nav-card{min-height:145px;padding:22px}
+ .solution-details,.takeaway-grid{grid-template-columns:1fr;gap:12px}
+ .detail,.takeaway{padding:20px;min-height:auto}
+ .body-copy{margin-top:24px}
+ .back-home{margin-top:34px}
+ .controls{right:12px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nav-card{transition:none}}
+</style>
+</head>
+<body>
+<section class="slide" id="home" aria-label="Presentation overview">
+ <header class="topline"><h1>Daywell</h1><div class="name">AJ Bombach · BMIS 235 Final Project</div></header>
+ <div class="overview">
+  <div class="prompt-list">
+   <article class="prompt"><h2>The problem</h2><p>Students balance classes, assignments, and activities while trying to protect their sleep. A basic to-do list does not always show how those pieces fit together.</p></article>
+   <article class="prompt"><h2>How I found it</h2><p>I wanted one place to organize a busy week and make it easier to notice how daily plans and caffeine entries relate to a planned sleep schedule.</p></article>
+   <article class="prompt"><h2>What “fixed” looks like</h2><p>A simple planner that brings weekly scheduling, sleep planning, and caffeine awareness together in one place.</p></article>
+  </div>
+  <div class="cards">
+   <a class="nav-card solution" href="#solution"><div class="card-kicker">Card 1</div><h2>The solution →</h2><p>Open the live Daywell planner and see the features working.</p></a>
+   <a class="nav-card takeaways" href="#takeaways"><div class="card-kicker">Card 2</div><h2>Takeaways →</h2><p>What I learned while building the project, and what was most challenging.</p></a>
+  </div>
+ </div>
+</section>
+<section class="slide" id="solution" aria-label="The solution">
+ <header class="topline"><h1>The solution</h1><div class="name">AJ Bombach</div></header>
+ <p class="body-copy">Daywell is a sleep-first daily planner that brings a weekly activity calendar, a planned sleep schedule, and a caffeine log into one tool.</p>
+ <p class="body-copy secondary">The goal is to make planning easier while helping users be more aware of how their schedules and logged caffeine may relate to sleep.</p>
+ <div class="solution-details">
+  <article class="detail"><h3>Weekly planner</h3><p>Add classes, homework, tests, workouts, and personal activities. Move between weeks and jump to a date to plan ahead.</p></article>
+  <article class="detail"><h3>Sleep schedule</h3><p>Set a planned bedtime and wake-up time. Daywell calculates the sleep window and displays age-related sleep guidance.</p></article>
+  <article class="detail"><h3>Caffeine awareness</h3><p>Log drinks, reuse recent entries with Quick Log, and review timing notes and possible effects alongside scheduled activities.</p></article>
+ </div>
+ <a class="back-home" href="https://ajbombach.github.io/AJ-FInal-Project/" target="_blank" rel="noopener">↗ Open the live Daywell tool</a>
+ <a class="back-home" href="#home">← Back to home</a>
+</section>
+<section class="slide" id="takeaways" aria-label="Takeaways">
+ <header class="topline"><h1>Takeaways</h1><div class="name">AJ Bombach</div></header>
+ <div class="takeaway-grid">
+  <article class="takeaway"><h2>What did this make me think?</h2><p>I saw how a common everyday problem can become more manageable when information and useful tools are brought together in one place.</p></article>
+  <article class="takeaway"><h2>The biggest lesson</h2><p>Building a useful website takes more than making it look good. The features need to work together, save information, and make sense to the person using it.</p></article>
+  <article class="takeaway"><h2>The hardest part</h2><p>The most challenging part was connecting the interactive features—especially dates, weekly navigation, saved entries, and the way the caffeine log updates the rest of the page.</p></article>
+ </div>
+ <a class="back-home" href="#home">← Back to home</a>
+</section>
+<nav class="controls" aria-label="Slide navigation"><a href="#home">Home</a><a href="#solution">Solution</a><a href="#takeaways">Takeaways</a></nav>
+</body>
+</html>
