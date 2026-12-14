@@ -31,7 +31,7 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
 .body-copy.secondary{font-style:italic;color:var(--muted);margin-top:1.5vh}
 .back-home{align-self:flex-start;margin-top:auto;background:#242629;color:white;text-decoration:none;border-radius:13px;padding:17px 25px;font-size:1.35rem;font-weight:800}
 .back-home:hover{background:#414447}
-.solution-details{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:5vh}
+.app-frame{width:100%;height:calc(100vh - 190px);min-height:760px;border:1px solid #dce5df;border-radius:16px;background:#f5f7f3;flex:1}.app-slide{min-height:100svh}.solution-details{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:5vh}
 .detail{background:var(--soft);border-radius:17px;padding:24px}
 .detail h3{font-size:clamp(1.1rem,1.8vw,1.45rem);margin:0 0 9px}
 .detail p{font-size:clamp(.98rem,1.5vw,1.2rem);line-height:1.45;color:var(--muted);margin:0}
@@ -48,7 +48,7 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
  .overview{grid-template-columns:1fr;gap:28px}
  .prompt-list{gap:20px}.prompt{padding-left:16px;border-left-width:6px}
  .nav-card{min-height:145px;padding:22px}
- .solution-details,.takeaway-grid{grid-template-columns:1fr;gap:12px}
+ .solution-details,.takeaway-grid{grid-template-columns:1fr;gap:12px}.app-frame{height:1100px;min-height:1100px}
  .detail,.takeaway{padding:20px;min-height:auto}
  .body-copy{margin-top:24px}
  .back-home{margin-top:34px}
@@ -72,16 +72,9 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
   </div>
  </div>
 </section>
-<section class="slide" id="solution" aria-label="The solution">
+<section class="slide app-slide" id="solution" aria-label="The solution">
  <header class="topline"><h1>The solution</h1><div class="name">BMIS 235 Final Project</div></header>
- <p class="body-copy">Daywell is a sleep-first daily planner that brings a weekly activity calendar, a planned sleep schedule, and a caffeine log into one tool.</p>
- <p class="body-copy secondary">The goal is to make planning easier while helping users be more aware of how their schedules and logged caffeine may relate to sleep.</p>
- <div class="solution-details">
-  <article class="detail"><h3>Weekly planner</h3><p>Add classes, homework, tests, workouts, and personal activities. Move between weeks and jump to a date to plan ahead.</p></article>
-  <article class="detail"><h3>Sleep schedule</h3><p>Set a planned bedtime and wake-up time. Daywell calculates the sleep window and displays age-related sleep guidance.</p></article>
-  <article class="detail"><h3>Caffeine awareness</h3><p>Log drinks, reuse recent entries with Quick Log, and review timing notes and possible effects alongside scheduled activities.</p></article>
- </div>
- <a class="back-home" href="planner.html">↗ Open the live Daywell tool</a>
+ <iframe class="app-frame" src="planner.html" title="Daywell interactive planner" loading="lazy"></iframe>
  <a class="back-home" href="#home">← Back to home</a>
 </section>
 <section class="slide" id="takeaways" aria-label="Takeaways">
