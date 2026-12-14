@@ -57,6 +57,7 @@
 <div id="ageCaffeineNote" class="notice" aria-live="polite">Enter your age above to see the relevant caffeine information.</div>
 <div id="caffeineFeedback" aria-live="polite"></div>
 <div style="margin-top:18px"><h3 style="font-size:1rem;margin:0 0 5px">Caffeine impact timeline</h3><p class="sub" style="margin-bottom:8px">A rough sleep-timing awareness guide for each logged drink.</p><div class="impact-legend"><span class="legend-key"><i class="dot green"></i>Lower concern</span><span class="legend-key"><i class="dot yellow"></i>Possible concern</span><span class="legend-key"><i class="dot red"></i>Higher concern</span></div><div class="impact-scale" aria-hidden="true"></div><div class="task-meta">More time before bedtime ← &nbsp; Time between drink and bedtime &nbsp; → Less time</div><div id="impactChart" aria-live="polite"><div class="empty">Log a drink to see its timing on the chart.</div></div></div>
+<div style="margin-top:22px"><h3 style="font-size:1rem;margin:0 0 5px">Activity impact</h3><p class="sub" style="margin-bottom:10px">See possible effects to be aware of when a logged drink is followed by a scheduled activity.</p><div id="activityImpact" aria-live="polite"><div class="empty">Add activities and log a drink to see possible activity-related notices.</div></div></div>
 <div class="schedule-head"><h2>Today's caffeine log</h2><span class="count" id="caffeineCount">0 drinks</span></div>
 <div id="caffeineList"><div class="empty">No drinks logged yet.</div></div>
 <p class="links">Learn more: <a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/The-Effects-of-Caffeine-on-Kids-A-Parents-Guide.aspx" target="_blank" rel="noopener">American Academy of Pediatrics</a> · <a href="https://www.cdc.gov/school-nutrition/energy-drinks/index.html" target="_blank" rel="noopener">CDC</a></p>
@@ -98,10 +99,23 @@ function updateAgeNote(){
  else{note.textContent="For adults, caffeine sensitivity varies and it can disrupt sleep for hours. This tracker highlights logged drinks close to bedtime; it does not identify a universally safe amount or ideal time.";}
 }
 function updateCaffeineFeedback(){
- const age=Number(ageInput.value),bed=minutesFromTime(bedInput.value),feedback=$("caffeineFeedback"),chart=$("impactChart");
- feedback.innerHTML="";chart.innerHTML="";
- if(!drinks.length){chart.innerHTML='<div class="empty">Log a drink to see its timing on the chart.</div>';return;}
+ const age=Number(ageInput.value),bed=minutesFromTime(bedInput.value),feedback=$("caffeineFeedback"),chart=$("impactChart"),activityImpact=$("activityImpact");
+ feedback.innerHTML="";chart.innerHTML="";activityImpact.innerHTML="";
+ if(!drinks.length){
+  chart.innerHTML='<div class="empty">Log a drink to see its timing on the chart.</div>';
+  activityImpact.innerHTML='<div class="empty">Add activities and log a drink to see possible activity-related notices.</div>';
+  return;
+ }
  const sorted=drinks.slice().sort((a,b)=>a.time.localeCompare(b.time));
+ const activityNotes={
+  "Test":"Caffeine may cause jitters, a racing heartbeat, or anxious feelings in some people. Those feelings can make it harder to feel calm and focused during a test.",
+  "Class":"Caffeine can contribute to restlessness or feeling on edge, which may make it harder to sit comfortably and concentrate.",
+  "Homework":"Caffeine-related jitters, restlessness, or anxiety may make it harder to settle into focused study.",
+  "Workout":"Caffeine can raise heart rate and may cause shakiness or uncomfortable physical sensations in some people. Pay attention to how you feel rather than pushing through discomfort.",
+  "Personal":"Caffeine can affect people differently, including causing restlessness, jitters, or anxious feelings.",
+  "Other":"Caffeine can affect alertness and mood, and may cause restlessness, jitters, or anxious feelings in some people."
+ };
+ let activityMatches=0;
  sorted.forEach(drink=>{
   let diff=bed-minutesFromTime(drink.time);if(diff<0)diff+=1440;
   const level=diff<240?"high":diff<=480?"warn":"";
@@ -113,15 +127,25 @@ function updateCaffeineFeedback(){
   detail.textContent=amount+" · "+Math.floor(diff/60)+" hr "+(diff%60)+" min before planned bedtime";
   main.append(title,detail);
   const status=document.createElement("div");status.className="impact-status";status.textContent=label;
-  row.append(main,status);
-  const nearby=tasks.filter(task=>{let after=minutesFromTime(task.time)-minutesFromTime(drink.time);if(after<0)after+=1440;return after>=0&&after<=240;});
-  if(nearby.length){const note=document.createElement("div");note.className="activity-nearby";note.style.gridColumn="1/-1";note.textContent="Planned activities within 4 hours: "+nearby.map(t=>t.name+" ("+formatTime(t.time)+")").join(", ")+". This shows schedule overlap, not a prediction of performance effects.";row.appendChild(note);}
-  chart.appendChild(row);
+  row.append(main,status);chart.appendChild(row);
+
+  const upcoming=tasks.filter(task=>{let after=minutesFromTime(task.time)-minutesFromTime(drink.time);if(after<0)after+=1440;return after>=0&&after<=360;});
+  upcoming.forEach(task=>{
+   activityMatches++;
+   const activityRow=document.createElement("div");activityRow.className="impact-row "+(ageInput.value&&age<18?"high":"warn");
+   const activityMain=document.createElement("div"),activityTitle=document.createElement("div");activityTitle.className="impact-title";activityTitle.textContent=task.name+" · "+formatTime(task.time);
+   const activityDetail=document.createElement("div");activityDetail.className="impact-detail";activityDetail.textContent=task.type+" · "+Math.floor(((minutesFromTime(task.time)-minutesFromTime(drink.time)+1440)%1440)/60)+" hr after "+drink.name;
+   const explanation=document.createElement("div");explanation.className="activity-nearby";explanation.style.gridColumn="1/-1";explanation.textContent=activityNotes[task.type]||activityNotes.Other;
+   activityMain.append(activityTitle,activityDetail);
+   const activityStatus=document.createElement("div");activityStatus.className="impact-status";activityStatus.textContent=ageInput.value&&age<18?"Caffeine not recommended":"Potential effect";
+   activityRow.append(activityMain,activityStatus,explanation);activityImpact.appendChild(activityRow);
+  });
  });
+ if(!activityMatches)activityImpact.innerHTML='<div class="empty">No scheduled activities fall within 6 hours after your logged drinks. Add activities to see relevant educational notices.</div>';
  const latest=sorted[sorted.length-1];
  let diff=bed-minutesFromTime(latest.time);if(diff<0)diff+=1440;
  const box=document.createElement("div");
- if(ageInput.value&&age<18){box.className="risk high";box.textContent="Age-based note: caffeine is not recommended for children and teens. This chart records timing only; it does not recommend a caffeine amount or time to drink it.";}
+ if(ageInput.value&&age<18){box.className="risk high";box.textContent="Age-based note: caffeine is not recommended for children and teens. The chart records timing and possible effects; it does not recommend a caffeine amount or time to drink it.";}
  else if(diff<240){box.className="risk high";box.textContent="The most recently logged drink was less than 4 hours before planned bedtime. Caffeine this close to sleep may make it harder to fall asleep or reduce sleep quality.";}
  else if(diff<=480){box.className="risk warn";box.textContent="The most recently logged drink was 4–8 hours before planned bedtime. Caffeine may still affect sleep; individual sensitivity varies.";}
  else{box.className="risk";box.textContent="The most recently logged drink was more than 8 hours before planned bedtime. This is a lower timing concern, not a guarantee that sleep will be unaffected.";}
@@ -139,6 +163,7 @@ function renderTasks(){
   const remove=document.createElement("button");remove.type="button";remove.className="delete";remove.textContent="Remove";remove.setAttribute("aria-label","Remove "+task.name);remove.addEventListener("click",()=>{tasks=tasks.filter(t=>t.id!==task.id);save();renderTasks();});
   item.append(time,details,remove);taskList.appendChild(item);
  });
+ updateCaffeineFeedback();
 }
 function renderDrinks(){
  drinks.sort((a,b)=>a.time.localeCompare(b.time));$("caffeineCount").textContent=drinks.length+(drinks.length===1?" drink":" drinks");$("caffeineList").innerHTML="";
