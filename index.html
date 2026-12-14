@@ -6,214 +6,148 @@
 <meta name="description" content="A sleep-first daily planner for school, workouts, tests, and personal tasks.">
 <title>Daywell — Daily Planner</title>
 <style>
-  :root { --ink:#1f302d; --muted:#687873; --paper:#f5f7f3; --card:#fff; --green:#315c50; --mint:#e3eee8; --line:#dce5df; --gold:#f3e8c9; --rose:#f7e5e1; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.5; }
-  .shell { max-width:1040px; margin:0 auto; padding:34px 22px 60px; }
-  header { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:34px; }
-  .brand { font-size:1.05rem; font-weight:800; letter-spacing:.08em; color:var(--green); }
-  .tag { color:var(--muted); font-size:.88rem; }
-  .hero { max-width:720px; margin-bottom:28px; }
-  .eyebrow { color:var(--green); font-size:.76rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
-  h1 { font-size:clamp(2.3rem,6vw,4.1rem); line-height:1.04; letter-spacing:-.055em; margin:10px 0 14px; }
-  .hero p { color:var(--muted); font-size:1.06rem; max-width:650px; margin:0; }
-  .grid { display:grid; grid-template-columns: minmax(0,1.25fr) minmax(280px,.75fr); gap:20px; align-items:start; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 8px 28px rgba(31,48,45,.045); }
-  .card h2 { font-size:1.15rem; margin:0 0 5px; letter-spacing:-.02em; }
-  .sub { color:var(--muted); font-size:.9rem; margin:0 0 18px; }
-  .sleep-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  label { display:block; font-size:.82rem; font-weight:700; color:#42544e; margin-bottom:6px; }
-  input,select { width:100%; font:inherit; color:var(--ink); background:#fbfcfa; border:1px solid var(--line); border-radius:10px; padding:11px 12px; min-height:44px; }
-  input:focus,select:focus,button:focus-visible { outline:3px solid #b8d5c6; outline-offset:2px; }
-  .sleep-result { display:flex; justify-content:space-between; gap:12px; align-items:center; background:var(--mint); border-radius:13px; padding:14px 16px; margin-top:16px; }
-  .sleep-result span { color:#4c665c; font-size:.84rem; }
-  .sleep-result strong { display:block; color:var(--green); font-size:1.55rem; letter-spacing:-.04em; }
-  .sleep-status { font-size:.82rem; font-weight:700; text-align:right; max-width:145px; }
-  .task-form { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr auto; gap:9px; align-items:end; }
-  .field label { min-height:20px; }
-  button { border:0; border-radius:10px; padding:11px 16px; min-height:44px; font:inherit; font-weight:750; cursor:pointer; }
-  .primary { color:white; background:var(--green); }
-  .primary:hover { background:#24483e; }
-  .secondary { color:var(--green); background:var(--mint); }
-  .delete { background:transparent; color:#9a5a50; padding:7px 9px; min-height:auto; }
-  .schedule-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:26px 0 12px; }
-  .schedule-head h2 { margin:0; font-size:1.2rem; }
-  .count { color:var(--muted); font-size:.84rem; }
-  .task { display:grid; grid-template-columns:72px 1fr auto; gap:14px; align-items:center; border:1px solid var(--line); border-radius:13px; padding:13px 14px; margin:9px 0; }
-  .task-time { font-weight:800; color:var(--green); font-size:.94rem; }
-  .task-title { font-weight:750; }
-  .task-meta { color:var(--muted); font-size:.8rem; }
-  .pill { display:inline-block; border-radius:999px; padding:3px 8px; background:var(--mint); color:var(--green); font-size:.72rem; font-weight:800; margin-left:7px; }
-  .pill.test { background:var(--gold); color:#765b1f; }
-  .empty { color:var(--muted); text-align:center; padding:28px 12px; border:1px dashed var(--line); border-radius:13px; }
-  .side-stack { display:grid; gap:20px; }
-  .focus { background:#edf2ed; border:1px solid #dce7dc; }
-  .focus ul { padding-left:19px; margin:12px 0 0; color:#52635c; font-size:.9rem; }
-  .focus li { margin:7px 0; }
-  .caffeine { background:#fffaf0; border-color:#eee3c8; }
-  .caffeine .notice { background:var(--gold); border-radius:11px; padding:12px 13px; font-size:.88rem; color:#66552f; margin-top:12px; }
-  .links { margin-top:12px; font-size:.82rem; }
-  a { color:var(--green); text-decoration-thickness:1px; text-underline-offset:3px; }
-  .footer { color:var(--muted); font-size:.78rem; margin-top:24px; }
-  @media (max-width:820px) { .grid { grid-template-columns:1fr; } .task-form { grid-template-columns:1fr 1fr; } .task-form .wide { grid-column:1/-1; } }
-  @media (max-width:520px) { .shell { padding:24px 15px 45px; } header { margin-bottom:25px; } .card { padding:17px; } .task-form,.sleep-fields { grid-template-columns:1fr; } .task { grid-template-columns:58px 1fr auto; gap:9px; padding:11px; } .sleep-result { align-items:flex-start; flex-direction:column; } .sleep-status { text-align:left; max-width:none; } }
+:root{--ink:#1f302d;--muted:#687873;--paper:#f5f7f3;--card:#fff;--green:#315c50;--mint:#e3eee8;--line:#dce5df;--gold:#f3e8c9;--rose:#f7e5e1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+.shell{max-width:1040px;margin:0 auto;padding:34px 22px 60px}header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:34px}.brand{font-size:1.05rem;font-weight:800;letter-spacing:.08em;color:var(--green)}.tag{color:var(--muted);font-size:.88rem}
+.hero{max-width:720px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.04;letter-spacing:-.055em;margin:10px 0 14px}.hero p{color:var(--muted);font-size:1.06rem;max-width:650px;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:20px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(31,48,45,.045)}.card h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.02em}.sub{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:.82rem;font-weight:700;color:#42544e;margin-bottom:6px}input,select{width:100%;font:inherit;color:var(--ink);background:#fbfcfa;border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px}input:focus,select:focus,button:focus-visible{outline:3px solid #b8d5c6;outline-offset:2px}
+.sleep-result{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--mint);border-radius:13px;padding:14px 16px;margin-top:16px}.sleep-result span{color:#4c665c;font-size:.84rem}.sleep-result strong{display:block;color:var(--green);font-size:1.55rem;letter-spacing:-.04em}.sleep-status{font-size:.82rem;font-weight:700;text-align:right;max-width:190px}
+.form-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:9px;align-items:end}.field label{min-height:20px}button{border:0;border-radius:10px;padding:11px 16px;min-height:44px;font:inherit;font-weight:750;cursor:pointer}.primary{color:white;background:var(--green)}.primary:hover{background:#24483e}.delete{background:transparent;color:#9a5a50;padding:7px 9px;min-height:auto}
+.schedule-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 12px}.schedule-head h2{margin:0;font-size:1.2rem}.count{color:var(--muted);font-size:.84rem}
+.task,.log-item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin:9px 0}.task-time{font-weight:800;color:var(--green);font-size:.94rem}.task-title{font-weight:750}.task-meta{color:var(--muted);font-size:.8rem}.pill{display:inline-block;border-radius:999px;padding:3px 8px;background:var(--mint);color:var(--green);font-size:.72rem;font-weight:800;margin-left:7px}.pill.test{background:var(--gold);color:#765b1f}.empty{color:var(--muted);text-align:center;padding:28px 12px;border:1px dashed var(--line);border-radius:13px}
+.side-stack{display:grid;gap:20px}.focus{background:#edf2ed;border:1px solid #dce7dc}.focus ul{padding-left:19px;margin:12px 0 0;color:#52635c;font-size:.9rem}.focus li{margin:7px 0}
+.caffeine{background:#fffaf0;border-color:#eee3c8}.notice{background:var(--gold);border-radius:11px;padding:12px 13px;font-size:.88rem;color:#66552f;margin-top:12px}.risk{border-radius:11px;padding:12px 14px;margin-top:14px;font-size:.88rem;background:var(--mint);color:#315c50}.risk.warn{background:var(--gold);color:#66552f}.risk.high{background:var(--rose);color:#814a43}.links{margin-top:12px;font-size:.82rem}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}.footer{color:var(--muted);font-size:.78rem;margin-top:24px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:1/-1}}
+@media(max-width:520px){.shell{padding:24px 15px 45px}header{margin-bottom:25px}.card{padding:17px}.form-grid,.fields{grid-template-columns:1fr}.task,.log-item{grid-template-columns:58px 1fr auto;gap:9px;padding:11px}.sleep-result{align-items:flex-start;flex-direction:column}.sleep-status{text-align:left;max-width:none}}
 </style>
 </head>
 <body>
 <div class="shell">
-  <header><div class="brand">DAYWELL</div><div class="tag">Plan your day. Protect your rest.</div></header>
-  <section class="hero">
-    <div class="eyebrow">Your sleep-first planner</div>
-    <h1>Make room for what matters.</h1>
-    <p>Put your classes, homework, workouts, and tests in one place. Daywell helps you see how your plans fit together while keeping sleep on the schedule.</p>
-  </section>
-
-  <div class="grid">
-    <main>
-      <section class="card">
-        <h2>Set your sleep schedule</h2>
-        <p class="sub">Start with the times you want your day to begin and end.</p>
-        <div class="sleep-fields">
-          <div><label for="wake">Planned wake-up</label><input id="wake" type="time" value="07:00"></div>
-          <div><label for="bed">Planned bedtime</label><input id="bed" type="time" value="22:30"></div>
-        </div>
-        <div class="sleep-result" aria-live="polite">
-          <div><span>Time set aside for sleep</span><strong id="sleepHours">8 hr 30 min</strong></div>
-          <div class="sleep-status" id="sleepStatus">A solid sleep window</div>
-        </div>
-      </section>
-
-      <section class="card" style="margin-top:20px">
-        <h2>Add to your day</h2>
-        <p class="sub">Add a class, homework block, gym session, test, or anything else.</p>
-        <form id="taskForm" class="task-form">
-          <div class="field wide"><label for="taskName">Activity</label><input id="taskName" maxlength="70" placeholder="e.g. Study for accounting" required></div>
-          <div class="field"><label for="taskType">Type</label><select id="taskType"><option>Homework</option><option>Class</option><option>Workout</option><option>Test</option><option>Personal</option><option>Other</option></select></div>
-          <div class="field"><label for="taskTime">Start time</label><input id="taskTime" type="time" value="15:00" required></div>
-          <div class="field"><label for="taskDuration">Length</label><select id="taskDuration"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div>
-          <button class="primary" type="submit">Add</button>
-        </form>
-      </section>
-
-      <div class="schedule-head"><h2>Your daily schedule</h2><span class="count" id="taskCount">0 activities</span></div>
-      <div id="taskList" aria-live="polite"><div class="empty">Your schedule is clear. Add your first activity above.</div></div>
-    </main>
-
-    <aside class="side-stack">
-      <section class="card focus">
-        <h2>Keep your day balanced</h2>
-        <p class="sub">A few ways to make your plan more realistic.</p>
-        <ul>
-          <li>Leave small breaks between demanding activities.</li>
-          <li>Give tests and major assignments their own preparation time.</li>
-          <li>Try not to push homework into the time you've set aside for sleep.</li>
-          <li>Build in time to wind down before bed.</li>
-        </ul>
-      </section>
-      <section class="card caffeine">
-        <h2>Caffeine & your sleep</h2>
-        <p class="sub">Daywell puts rest first—not stimulant timing.</p>
-        <div class="notice">Caffeine can interfere with sleep, and energy drinks are not recommended for children or teens. The healthiest plan is not to rely on caffeine to get through a busy day.</div>
-        <p class="links">Learn more: <a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/The-Effects-of-Caffeine-on-Kids-A-Parents-Guide.aspx" target="_blank" rel="noopener">American Academy of Pediatrics</a> · <a href="https://www.cdc.gov/school-nutrition/energy-drinks/index.html" target="_blank" rel="noopener">CDC</a></p>
-      </section>
-    </aside>
-  </div>
-  <p class="footer">Your schedule is saved in this browser on this device. Daywell is a planning tool, not medical advice.</p>
+<header><div class="brand">DAYWELL</div><div class="tag">Plan your day. Protect your rest.</div></header>
+<section class="hero"><div class="eyebrow">Your sleep-first planner</div><h1>Make room for what matters.</h1><p>Put your classes, homework, workouts, tests, and caffeine log in one place. Daywell helps you see how your plans fit together while keeping sleep on the schedule.</p></section>
+<div class="grid"><main>
+<section class="card">
+<h2>Your details & sleep schedule</h2><p class="sub">Age helps Daywell show relevant sleep and caffeine information.</p>
+<div class="fields">
+<div><label for="age">Age (years)</label><input id="age" type="number" min="1" max="110" step="1" placeholder="Enter age"></div>
+<div><label for="wake">Planned wake-up</label><input id="wake" type="time" value="07:00"></div>
+<div><label for="bed">Planned bedtime</label><input id="bed" type="time" value="22:30"></div>
+</div>
+<div class="sleep-result" aria-live="polite"><div><span>Time set aside for sleep</span><strong id="sleepHours">8 hr 30 min</strong></div><div class="sleep-status" id="sleepStatus">Set your age for tailored sleep guidance.</div></div>
+</section>
+<section class="card" style="margin-top:20px">
+<h2>Add to your day</h2><p class="sub">Add a class, homework block, gym session, test, or anything else.</p>
+<form id="taskForm" class="form-grid">
+<div class="field wide"><label for="taskName">Activity</label><input id="taskName" maxlength="70" placeholder="e.g. Study for accounting" required></div>
+<div class="field"><label for="taskType">Type</label><select id="taskType"><option>Homework</option><option>Class</option><option>Workout</option><option>Test</option><option>Personal</option><option>Other</option></select></div>
+<div class="field"><label for="taskTime">Start time</label><input id="taskTime" type="time" value="15:00" required></div>
+<div class="field"><label for="taskDuration">Length (minutes)</label><input id="taskDuration" type="number" min="1" max="1440" step="1" value="60" placeholder="e.g. 75" required></div>
+<button class="primary" type="submit">Add</button>
+</form>
+</section>
+<section class="card" style="margin-top:20px">
+<h2>Caffeine log</h2><p class="sub">Record a drink you've had. Daywell will flag when it was close to your planned bedtime; this is a sleep-awareness tool, not a recommendation to consume caffeine.</p>
+<form id="caffeineForm" class="form-grid">
+<div class="field wide"><label for="drinkName">What did you drink?</label><input id="drinkName" maxlength="70" placeholder="e.g. Coffee, tea, soda" required></div>
+<div class="field"><label for="caffeineMg">Caffeine (mg)</label><input id="caffeineMg" type="number" min="0" max="2000" step="1" placeholder="If known"></div>
+<div class="field"><label for="caffeineTime">When did you drink it?</label><input id="caffeineTime" type="time" required></div>
+<button class="primary" type="submit">Log drink</button>
+</form>
+<div id="ageCaffeineNote" class="notice" aria-live="polite">Enter your age above to see the relevant caffeine information.</div>
+<div id="caffeineFeedback" aria-live="polite"></div>
+<div class="schedule-head"><h2>Today's caffeine log</h2><span class="count" id="caffeineCount">0 drinks</span></div>
+<div id="caffeineList"><div class="empty">No drinks logged yet.</div></div>
+<p class="links">Learn more: <a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/The-Effects-of-Caffeine-on-Kids-A-Parents-Guide.aspx" target="_blank" rel="noopener">American Academy of Pediatrics</a> · <a href="https://www.cdc.gov/school-nutrition/energy-drinks/index.html" target="_blank" rel="noopener">CDC</a></p>
+</section>
+<div class="schedule-head"><h2>Your daily schedule</h2><span class="count" id="taskCount">0 activities</span></div>
+<div id="taskList" aria-live="polite"><div class="empty">Your schedule is clear. Add your first activity above.</div></div>
+</main>
+<aside class="side-stack">
+<section class="card focus"><h2>Keep your day balanced</h2><p class="sub">A few ways to make your plan more realistic.</p><ul><li>Leave small breaks between demanding activities.</li><li>Give tests and major assignments their own preparation time.</li><li>Try not to push homework into the time you've set aside for sleep.</li><li>Build in time to wind down before bed.</li></ul></section>
+<section class="card caffeine"><h2>Why track caffeine?</h2><p class="sub">Caffeine's effects vary by person, age, amount, and timing.</p><div class="notice">Caffeine can affect sleep for hours after it is consumed. A drink's caffeine amount can also vary by brand and serving size, so check the label when possible. Daywell flags logged drinks near bedtime but cannot predict an individual's exact response.</div></section>
+</aside></div>
+<p class="footer">Your schedule and log are saved in this browser on this device. Daywell is an educational planning tool, not medical advice.</p>
 </div>
 <script>
-const STORAGE_KEY = "daywell-planner-v1";
-const wakeInput = document.getElementById("wake");
-const bedInput = document.getElementById("bed");
-const taskForm = document.getElementById("taskForm");
-const taskList = document.getElementById("taskList");
-let tasks = [];
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-  if (Array.isArray(saved.tasks)) tasks = saved.tasks;
-  if (saved.wake) wakeInput.value = saved.wake;
-  if (saved.bed) bedInput.value = saved.bed;
-} catch (error) { tasks = []; }
-
-function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ tasks, wake: wakeInput.value, bed: bedInput.value })); }
-  catch (error) { /* The planner still works if browser storage is unavailable. */ }
+const STORAGE_KEY="daywell-planner-v1";
+const $=id=>document.getElementById(id);
+const wakeInput=$("wake"),bedInput=$("bed"),ageInput=$("age"),taskForm=$("taskForm"),taskList=$("taskList");
+let tasks=[],drinks=[];
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");if(Array.isArray(saved.tasks))tasks=saved.tasks;if(Array.isArray(saved.drinks))drinks=saved.drinks;if(saved.wake)wakeInput.value=saved.wake;if(saved.bed)bedInput.value=saved.bed;if(saved.age)ageInput.value=saved.age;}catch(error){}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({tasks,drinks,wake:wakeInput.value,bed:bedInput.value,age:ageInput.value}));}catch(error){}}
+function minutesFromTime(value){if(!value)return 0;const p=value.split(":").map(Number);return p[0]*60+p[1];}
+function formatTime(value){return new Date("2000-01-01T"+value).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}
+function sleepWindow(){let duration=minutesFromTime(wakeInput.value)-minutesFromTime(bedInput.value);if(duration<=0)duration+=1440;return duration;}
+function updateSleep(){
+ const duration=sleepWindow(),hours=Math.floor(duration/60),mins=duration%60;
+ $("sleepHours").textContent=hours+" hr"+(mins?" "+mins+" min":"");
+ const age=Number(ageInput.value),status=$("sleepStatus");
+ if(!ageInput.value||!Number.isFinite(age)){status.textContent="Enter your age for tailored sleep guidance.";}
+ else if(age<13){status.textContent="Children ages 6–12 generally need 9–12 hours of sleep.";}
+ else if(age<18){status.textContent=duration<480?"Below the usual 8–10 hour sleep range for teens.":duration<=600?"Within the usual 8–10 hour sleep range for teens.":"More than 10 hours set aside.";}
+ else if(age<65){status.textContent=duration<420?"Below the usual 7+ hour sleep recommendation for adults.":"Compare with the usual 7–9 hour adult sleep range.";}
+ else{status.textContent=duration<420?"Below the usual 7–8 hour sleep range for older adults.":"Compare with the usual 7–8 hour range for older adults.";}
+ updateAgeNote();updateCaffeineFeedback();save();
 }
-function minutesFromTime(value) {
-  if (!value) return 0;
-  const parts = value.split(":").map(Number);
-  return parts[0] * 60 + parts[1];
+function updateAgeNote(){
+ const age=Number(ageInput.value),note=$("ageCaffeineNote");
+ if(!ageInput.value||!Number.isFinite(age)){note.textContent="Enter your age above to see the relevant caffeine information.";return;}
+ if(age<18){note.textContent="For children and teens, caffeine and energy drinks are not recommended. This log is for awareness only; it will not suggest a dose or a time to consume caffeine.";}
+ else{note.textContent="For adults, caffeine sensitivity varies and it can disrupt sleep for hours. This tracker highlights logged drinks close to bedtime; it does not identify a universally safe amount or ideal time.";}
 }
-function updateSleep() {
-  const wake = minutesFromTime(wakeInput.value);
-  const bed = minutesFromTime(bedInput.value);
-  let duration = wake - bed;
-  if (duration <= 0) duration += 1440;
-  const hours = Math.floor(duration / 60);
-  const mins = duration % 60;
-  document.getElementById("sleepHours").textContent = hours + " hr" + (mins ? " " + mins + " min" : "");
-  const status = document.getElementById("sleepStatus");
-  if (duration < 480) status.textContent = "Less than the 8–10 hours teens are generally advised to get.";
-  else if (duration <= 600) status.textContent = "Within the usual 8–10 hour sleep range for teens.";
-  else status.textContent = "More than 10 hours set aside—adjust if needed.";
-  save();
+function updateCaffeineFeedback(){
+ const age=Number(ageInput.value),bed=minutesFromTime(bedInput.value);
+ const latest=drinks.slice().sort((a,b)=>b.time.localeCompare(a.time))[0],feedback=$("caffeineFeedback");
+ feedback.innerHTML="";
+ if(!latest)return;
+ let diff=bed-minutesFromTime(latest.time);if(diff<0)diff+=1440;
+ const box=document.createElement("div");
+ if(ageInput.value&&age<18){box.className="risk high";box.textContent="Age-based note: caffeine is not recommended for children and teens. Your drink is recorded; consider choosing a caffeine-free drink in the future.";}
+ else if(diff<=8*60){box.className="risk warn";box.textContent="Sleep-awareness flag: your most recently logged drink was "+Math.floor(diff/60)+" hr "+(diff%60)+" min before planned bedtime. Caffeine consumed this close to bedtime may interfere with sleep. Individual effects vary.";}
+ else{box.className="risk";box.textContent="Your most recently logged drink was more than 8 hours before planned bedtime. This is not a guarantee that sleep will be unaffected—caffeine can last for hours and sensitivity varies.";}
+ feedback.appendChild(box);
 }
-function renderTasks() {
-  tasks.sort((a,b) => a.time.localeCompare(b.time));
-  document.getElementById("taskCount").textContent = tasks.length + (tasks.length === 1 ? " activity" : " activities");
-  taskList.innerHTML = "";
-  if (!tasks.length) {
-    taskList.innerHTML = '<div class="empty">Your schedule is clear. Add your first activity above.</div>';
-    return;
-  }
-  tasks.forEach(task => {
-    const item = document.createElement("article");
-    item.className = "task";
-    const time = document.createElement("div");
-    time.className = "task-time";
-    time.textContent = new Date("2000-01-01T" + task.time).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
-    const details = document.createElement("div");
-    const title = document.createElement("div");
-    title.className = "task-title";
-    title.textContent = task.name;
-    const pill = document.createElement("span");
-    pill.className = "pill" + (task.type === "Test" ? " test" : "");
-    pill.textContent = task.type;
-    title.appendChild(pill);
-    const meta = document.createElement("div");
-    meta.className = "task-meta";
-    meta.textContent = task.duration >= 60 ? (task.duration / 60) + (task.duration === 60 ? " hour" : " hours") : task.duration + " minutes";
-    details.append(title, meta);
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "delete";
-    remove.textContent = "Remove";
-    remove.setAttribute("aria-label", "Remove " + task.name);
-    remove.addEventListener("click", () => { tasks = tasks.filter(t => t.id !== task.id); save(); renderTasks(); });
-    item.append(time, details, remove);
-    taskList.appendChild(item);
-  });
+function renderTasks(){
+ tasks.sort((a,b)=>a.time.localeCompare(b.time));$("taskCount").textContent=tasks.length+(tasks.length===1?" activity":" activities");taskList.innerHTML="";
+ if(!tasks.length){taskList.innerHTML='<div class="empty">Your schedule is clear. Add your first activity above.</div>';return;}
+ tasks.forEach(task=>{
+  const item=document.createElement("article");item.className="task";
+  const time=document.createElement("div");time.className="task-time";time.textContent=formatTime(task.time);
+  const details=document.createElement("div"),title=document.createElement("div");title.className="task-title";title.textContent=task.name;
+  const pill=document.createElement("span");pill.className="pill"+(task.type==="Test"?" test":"");pill.textContent=task.type;title.appendChild(pill);
+  const meta=document.createElement("div");meta.className="task-meta";meta.textContent=task.duration+" minutes";details.append(title,meta);
+  const remove=document.createElement("button");remove.type="button";remove.className="delete";remove.textContent="Remove";remove.setAttribute("aria-label","Remove "+task.name);remove.addEventListener("click",()=>{tasks=tasks.filter(t=>t.id!==task.id);save();renderTasks();});
+  item.append(time,details,remove);taskList.appendChild(item);
+ });
 }
-taskForm.addEventListener("submit", event => {
-  event.preventDefault();
-  const name = document.getElementById("taskName").value.trim();
-  if (!name) return;
-  tasks.push({
-    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random(),
-    name,
-    type: document.getElementById("taskType").value,
-    time: document.getElementById("taskTime").value,
-    duration: Number(document.getElementById("taskDuration").value)
-  });
-  taskForm.reset();
-  document.getElementById("taskTime").value = "15:00";
-  document.getElementById("taskDuration").value = "60";
-  save();
-  renderTasks();
+function renderDrinks(){
+ drinks.sort((a,b)=>a.time.localeCompare(b.time));$("caffeineCount").textContent=drinks.length+(drinks.length===1?" drink":" drinks");$("caffeineList").innerHTML="";
+ if(!drinks.length){$("caffeineList").innerHTML='<div class="empty">No drinks logged yet.</div>';updateCaffeineFeedback();return;}
+ drinks.forEach(drink=>{
+  const item=document.createElement("article");item.className="log-item";
+  const time=document.createElement("div");time.className="task-time";time.textContent=formatTime(drink.time);
+  const details=document.createElement("div"),title=document.createElement("div");title.className="task-title";title.textContent=drink.name;
+  const meta=document.createElement("div");meta.className="task-meta";meta.textContent=drink.mg===""?"Caffeine amount not entered":drink.mg+" mg caffeine";
+  details.append(title,meta);
+  const remove=document.createElement("button");remove.type="button";remove.className="delete";remove.textContent="Remove";remove.setAttribute("aria-label","Remove "+drink.name+" from caffeine log");remove.addEventListener("click",()=>{drinks=drinks.filter(d=>d.id!==drink.id);save();renderDrinks();});
+  item.append(time,details,remove);$("caffeineList").appendChild(item);
+ });
+ updateCaffeineFeedback();
+}
+taskForm.addEventListener("submit",event=>{
+ event.preventDefault();const name=$("taskName").value.trim(),duration=Number($("taskDuration").value);
+ if(!name||!Number.isInteger(duration)||duration<1)return;
+ tasks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,type:$("taskType").value,time:$("taskTime").value,duration});
+ taskForm.reset();$("taskTime").value="15:00";$("taskDuration").value="60";save();renderTasks();
 });
-wakeInput.addEventListener("change", updateSleep);
-bedInput.addEventListener("change", updateSleep);
-updateSleep();
-renderTasks();
+$("caffeineForm").addEventListener("submit",event=>{
+ event.preventDefault();const name=$("drinkName").value.trim(),mg=$("caffeineMg").value,time=$("caffeineTime").value;
+ if(!name||!time)return;
+ drinks.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,mg,time});
+ $("caffeineForm").reset();save();renderDrinks();
+});
+wakeInput.addEventListener("change",updateSleep);bedInput.addEventListener("change",updateSleep);ageInput.addEventListener("input",updateSleep);
+updateSleep();renderTasks();renderDrinks();
 </script>
-</body>
-</html>
+</body></html>
