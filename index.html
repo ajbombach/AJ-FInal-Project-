@@ -15,7 +15,7 @@
 .sleep-result{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--mint);border-radius:13px;padding:14px 16px;margin-top:16px}.sleep-result span{color:#4c665c;font-size:.84rem}.sleep-result strong{display:block;color:var(--green);font-size:1.55rem;letter-spacing:-.04em}.sleep-status{font-size:.82rem;font-weight:700;text-align:right;max-width:190px}
 .form-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr auto;gap:9px;align-items:end}.field label{min-height:20px}button{border:0;border-radius:10px;padding:11px 16px;min-height:44px;font:inherit;font-weight:750;cursor:pointer}.primary{color:white;background:var(--green)}.primary:hover{background:#24483e}.delete{background:transparent;color:#9a5a50;padding:7px 9px;min-height:auto}
 .schedule-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 12px}.schedule-head h2{margin:0;font-size:1.2rem}.count{color:var(--muted);font-size:.84rem}
-.task,.log-item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin:9px 0}.task-time{font-weight:800;color:var(--green);font-size:.94rem}.task-title{font-weight:750}.task-meta{color:var(--muted);font-size:.8rem}.pill{display:inline-block;border-radius:999px;padding:3px 8px;background:var(--mint);color:var(--green);font-size:.72rem;font-weight:800;margin-left:7px}.pill.test{background:var(--gold);color:#765b1f}.empty{color:var(--muted);text-align:center;padding:28px 12px;border:1px dashed var(--line);border-radius:13px}
+.task,.log-item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:13px 14px;margin:9px 0}.log-reason{grid-column:2/-1;color:var(--muted);font-size:.79rem;line-height:1.45;margin-top:-5px}.task-time{font-weight:800;color:var(--green);font-size:.94rem}.task-title{font-weight:750}.task-meta{color:var(--muted);font-size:.8rem}.pill{display:inline-block;border-radius:999px;padding:3px 8px;background:var(--mint);color:var(--green);font-size:.72rem;font-weight:800;margin-left:7px}.pill.test{background:var(--gold);color:#765b1f}.empty{color:var(--muted);text-align:center;padding:28px 12px;border:1px dashed var(--line);border-radius:13px}
 .side-stack{display:grid;gap:20px}.focus{background:#edf2ed;border:1px solid #dce7dc}.focus ul{padding-left:19px;margin:12px 0 0;color:#52635c;font-size:.9rem}.focus li{margin:7px 0}
 .caffeine{background:#fffaf0;border-color:#eee3c8}.notice{background:var(--gold);border-radius:11px;padding:12px 13px;font-size:.88rem;color:#66552f;margin-top:12px}.risk{border-radius:11px;padding:12px 14px;margin-top:14px;font-size:.88rem;background:var(--mint);color:#315c50}.risk.warn{background:var(--gold);color:#66552f}.risk.high{background:var(--rose);color:#814a43}.impact-legend{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 10px;font-size:.78rem;color:var(--muted)}.legend-key{display:flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.dot.green{background:#4d9672}.dot.yellow{background:#d6a632}.dot.red{background:#c76559}.impact-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-left:5px solid #4d9672;border-radius:11px;padding:11px 12px;margin:9px 0}.impact-row.warn{border-left-color:#d6a632}.impact-row.high{border-left-color:#c76559}.impact-title{font-weight:750;font-size:.9rem}.impact-detail{font-size:.78rem;color:var(--muted);margin-top:3px}.impact-status{font-size:.75rem;font-weight:800;text-align:right}.activity-nearby{font-size:.76rem;color:var(--muted);margin-top:5px}.impact-scale{height:9px;background:linear-gradient(90deg,#4d9672 0 50%,#d6a632 50% 75%,#c76559 75% 100%);border-radius:99px;margin:10px 0 5px}.links{margin-top:12px;font-size:.82rem}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}.footer{color:var(--muted);font-size:.78rem;margin-top:24px}
 @media(max-width:820px){.grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}.form-grid .wide{grid-column:1/-1}}
@@ -106,6 +106,21 @@ function updateCaffeineFeedback(){
   activityImpact.innerHTML='<div class="empty">Add activities and log a drink to see possible activity-related notices.</div>';
   return;
  }
+ const knownAmounts=drinks.filter(d=>d.mg!==""&&Number.isFinite(Number(d.mg)));
+ const totalMg=knownAmounts.reduce((sum,d)=>sum+Number(d.mg),0);
+ const totalBox=document.createElement("div");
+ totalBox.className="risk"+(totalMg>=400?" high":" warn");
+ const totalText=knownAmounts.length===drinks.length
+  ? "Logged total: "+totalMg+" mg caffeine across "+drinks.length+" drink"+(drinks.length===1?"":"s")+". "
+  : "Logged total with amounts entered: "+totalMg+" mg. Some drinks have no amount recorded, so the actual total may be higher. ";
+ if(ageInput.value&&age<18){
+  totalBox.textContent=totalText+"The 400 mg figure is an adult reference limit, not a teen safety limit. It does not apply to teens, and lower amounts are not a guarantee of safety.";
+ }else if(totalMg>=400){
+  totalBox.textContent=totalText+"This has reached or passed the commonly cited 400 mg daily limit for most healthy adults. That is not a target or a guarantee of safety; individual sensitivity and health factors vary.";
+ }else{
+  totalBox.textContent=totalText+"400 mg is commonly cited as an upper daily limit for most healthy adults, not a recommended target. This adult reference does not establish a safe amount for everyone.";
+ }
+ feedback.appendChild(totalBox);
  const sorted=drinks.slice().sort((a,b)=>a.time.localeCompare(b.time));
  const activityNotes={
   "Test":"Caffeine may cause jitters, a racing heartbeat, or anxious feelings in some people. Those feelings can make it harder to feel calm and focused during a test.",
@@ -173,7 +188,18 @@ function renderDrinks(){
   const time=document.createElement("div");time.className="task-time";time.textContent=formatTime(drink.time);
   const details=document.createElement("div"),title=document.createElement("div");title.className="task-title";title.textContent=drink.name;
   const meta=document.createElement("div");meta.className="task-meta";meta.textContent=drink.mg===""?"Caffeine amount not entered":drink.mg+" mg caffeine";
-  details.append(title,meta);
+  const reason=document.createElement("div");reason.className="log-reason";
+  let beforeBed=minutesFromTime(bedInput.value)-minutesFromTime(drink.time);if(beforeBed<0)beforeBed+=1440;
+  if(ageInput.value&&Number(ageInput.value)<18){
+   reason.textContent="Why this may matter: caffeine is not recommended for children and teens. It can affect sleep and may contribute to jitters, restlessness, or anxious feelings; effects vary.";
+  }else if(beforeBed<240){
+   reason.textContent="Why this may be a concern: this drink was logged less than 4 hours before planned bedtime. Caffeine can remain active for hours and may make it harder to fall asleep or affect sleep quality.";
+  }else if(beforeBed<=480){
+   reason.textContent="Why this may be a concern: this drink was logged 4–8 hours before planned bedtime. Caffeine may still be active and can interfere with winding down or sleep, depending on the person.";
+  }else{
+   reason.textContent="Why to keep it in mind: this drink was logged more than 8 hours before planned bedtime, which is a lower timing concern, but caffeine's effects can vary and sleep may still be affected.";
+  }
+  details.append(title,meta,reason);
   const remove=document.createElement("button");remove.type="button";remove.className="delete";remove.textContent="Remove";remove.setAttribute("aria-label","Remove "+drink.name+" from caffeine log");remove.addEventListener("click",()=>{drinks=drinks.filter(d=>d.id!==drink.id);save();renderDrinks();});
   item.append(time,details,remove);$("caffeineList").appendChild(item);
  });
