@@ -60,7 +60,7 @@
 <div id="ageCaffeineNote" class="notice" aria-live="polite">Enter your age above to see the relevant caffeine information.</div>
 <div id="caffeineFeedback" aria-live="polite"></div>
 <div style="margin-top:18px"><h3 style="font-size:1rem;margin:0 0 5px">Caffeine impact timeline</h3><p class="sub" style="margin-bottom:8px">A rough sleep-timing awareness guide for each logged drink.</p><div class="impact-legend"><span class="legend-key"><i class="dot green"></i>Lower concern</span><span class="legend-key"><i class="dot yellow"></i>Possible concern</span><span class="legend-key"><i class="dot red"></i>Higher concern</span></div><div class="impact-scale" aria-hidden="true"></div><div class="task-meta">More time before bedtime ← &nbsp; Time between drink and bedtime &nbsp; → Less time</div><div id="impactChart" aria-live="polite"><div class="empty">Log a drink to see its timing on the chart.</div></div></div>
-<div style="margin-top:22px"><h3 style="font-size:1rem;margin:0 0 5px">Activity impact</h3><p class="sub" style="margin-bottom:10px">See possible effects to be aware of when a logged drink is followed by a scheduled activity.</p><div id="activityImpact" aria-live="polite"><div class="empty">Add activities and log a drink to see possible activity-related notices.</div></div></div>
+<div style="margin-top:22px"><h3 style="font-size:1rem;margin:0 0 5px">Activity impact</h3><p class="sub" style="margin-bottom:10px">See possible effects to consider when a logged drink is followed by a scheduled activity or planned bedtime.</p><div id="activityImpact" aria-live="polite"><div class="empty">Log a drink to see possible notices for scheduled activities and sleep.</div></div></div>
 <div class="schedule-head"><h2>Caffeine history</h2><span class="count" id="caffeineCount">0 drinks</span></div>
 <div id="caffeineList"><div class="empty">No drinks logged yet.</div></div>
 <p class="links">Learn more: <a href="https://www.healthychildren.org/English/healthy-living/nutrition/Pages/The-Effects-of-Caffeine-on-Kids-A-Parents-Guide.aspx" target="_blank" rel="noopener">American Academy of Pediatrics</a> · <a href="https://www.cdc.gov/school-nutrition/energy-drinks/index.html" target="_blank" rel="noopener">CDC</a></p>
@@ -163,8 +163,18 @@ function updateCaffeineFeedback(){
    const activityStatus=document.createElement("div");activityStatus.className="impact-status";activityStatus.textContent=ageInput.value&&age<18?"Caffeine not recommended":"Potential effect";
    activityRow.append(activityMain,activityStatus,explanation);activityImpact.appendChild(activityRow);
   });
+  if(diff<=480){
+   activityMatches++;
+   const sleepRow=document.createElement("div");sleepRow.className="impact-row "+(diff<240?"high":"warn");
+   const sleepMain=document.createElement("div"),sleepTitle=document.createElement("div");sleepTitle.className="impact-title";sleepTitle.textContent="Planned sleep · "+formatTime(bedInput.value);
+   const sleepDetail=document.createElement("div");sleepDetail.className="impact-detail";sleepDetail.textContent=Math.floor(diff/60)+" hr "+(diff%60)+" min after "+drink.name;
+   const sleepExplanation=document.createElement("div");sleepExplanation.className="activity-nearby";sleepExplanation.style.gridColumn="1/-1";sleepExplanation.textContent="Caffeine close to bedtime may make it harder to fall asleep or affect sleep quality.";
+   sleepMain.append(sleepTitle,sleepDetail);
+   const sleepStatus=document.createElement("div");sleepStatus.className="impact-status";sleepStatus.textContent=diff<240?"Higher sleep concern":"Possible sleep concern";
+   sleepRow.append(sleepMain,sleepStatus,sleepExplanation);activityImpact.appendChild(sleepRow);
+  }
  });
- if(!activityMatches)activityImpact.innerHTML='<div class="empty">No scheduled activities fall within 6 hours after your logged drinks. Add activities to see relevant educational notices.</div>';
+ if(!activityMatches)activityImpact.innerHTML='<div class="empty">No scheduled activities or bedtime fall within 8 hours after your logged drinks. Add an activity or check your planned bedtime to see relevant notices.</div>';
  const latest=sorted[sorted.length-1];
  let diff=bed-minutesFromTime(latest.time);if(diff<0)diff+=1440;
  const box=document.createElement("div");
