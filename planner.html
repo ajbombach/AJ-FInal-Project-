@@ -157,7 +157,7 @@ function updateCaffeineFeedback(){
    activityMatches++;
    const activityRow=document.createElement("div");activityRow.className="impact-row "+(ageInput.value&&age<18?"high":"warn");
    const activityMain=document.createElement("div"),activityTitle=document.createElement("div");activityTitle.className="impact-title";activityTitle.textContent=task.name+" · "+formatTime(task.time);
-   const activityDetail=document.createElement("div");activityDetail.className="impact-detail";activityDetail.textContent=task.type+" · "+Math.floor(((minutesFromTime(task.time)-minutesFromTime(drink.time)+1440)%1440)/60)+" hr after "+drink.name;
+   const activityDetail=document.createElement("div");activityDetail.className="impact-detail";const minutesAfter=(minutesFromTime(task.time)-minutesFromTime(drink.time)+1440)%1440;const elapsed=minutesAfter<60?minutesAfter+" min":Math.floor(minutesAfter/60)+" hr"+(minutesAfter%60?" "+minutesAfter%60+" min":"");activityDetail.textContent=task.type+" · "+elapsed+" after "+drink.name;
    const explanation=document.createElement("div");explanation.className="activity-nearby";explanation.style.gridColumn="1/-1";explanation.textContent=activityNotes[task.type]||activityNotes.Other;
    activityMain.append(activityTitle,activityDetail);
    const activityStatus=document.createElement("div");activityStatus.className="impact-status";activityStatus.textContent=ageInput.value&&age<18?"Caffeine not recommended":"Potential effect";
