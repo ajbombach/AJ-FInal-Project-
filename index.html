@@ -8,9 +8,9 @@
 <style>
 :root{--ink:#24344f;--muted:#64738a;--accent:#4169a8;--paper:#f6f2e8;--soft:#fffaf0;--line:#d9e1ee}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+html{height:100%;overflow:hidden}
 body{margin:0;background:#e5ebfa;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-.slide{min-height:100svh;max-width:1440px;margin:0 auto;background:var(--paper);padding:6.5vh 7.5vw 7vh;display:flex;flex-direction:column;scroll-snap-align:start;position:relative}
+.slide{display:none;height:100svh;min-height:100svh;max-width:1440px;margin:0 auto;background:var(--paper);padding:6.5vh 7.5vw 7vh;flex-direction:column;position:relative;overflow:auto}.slide.active{display:flex}
 .topline{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:3px solid var(--line);padding-bottom:14px;margin-bottom:5.5vh}
 h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:0;font-weight:800}
 .name{font-size:clamp(1rem,2vw,1.55rem);font-weight:700;color:var(--muted);white-space:nowrap}
@@ -20,16 +20,16 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
 .prompt h2{font-size:clamp(1.15rem,2vw,1.55rem);color:var(--accent);margin:0 0 7px}
 .prompt p{font-size:clamp(1.05rem,1.65vw,1.35rem);font-style:italic;color:var(--muted);line-height:1.4;margin:0}
 .cards{display:grid;gap:22px}
-.nav-card{display:block;text-decoration:none;color:white;border-radius:20px;padding:24px 28px;min-height:155px;transition:transform .18s ease,filter .18s ease}
+.nav-card{display:block;text-align:left;font:inherit;color:white;border:0;cursor:pointer;border-radius:20px;padding:24px 28px;min-height:155px;transition:transform .18s ease,filter .18s ease}
 .nav-card:hover{transform:translateY(-3px);filter:brightness(1.06)}
 .nav-card.solution{background:var(--accent)}
-.nav-card.takeaways{background:#31558e}
+.nav-card.takeaways{background:var(--accent)}
 .card-kicker{font-size:1.1rem;font-weight:700;opacity:.88}
 .nav-card h2{font-size:clamp(1.65rem,2.8vw,2.35rem);line-height:1.08;margin:9px 0}
 .nav-card p{font-size:clamp(.95rem,1.35vw,1.1rem);line-height:1.4;margin:0;max-width:440px;opacity:.92}
 .body-copy{font-size:clamp(1.3rem,2.6vw,2.1rem);line-height:1.48;max-width:1050px;margin:5vh 0 0}
 .body-copy.secondary{font-style:italic;color:var(--muted);margin-top:1.5vh}
-.back-home{align-self:flex-start;margin-top:auto;background:#31558e;color:white;text-decoration:none;border-radius:13px;padding:17px 25px;font-size:1.35rem;font-weight:800}
+.back-home{align-self:flex-start;margin-top:auto;background:#31558e;color:white;border:0;border-radius:13px;padding:17px 25px;font-size:1.1rem;font-weight:800;cursor:pointer}
 .back-home:hover{background:#4169a8}
 .app-frame{width:100%;height:calc(100vh - 190px);min-height:760px;border:1px solid #d9e1ee;border-radius:16px;background:#f6f2e8;flex:1}.app-slide{min-height:100svh}.solution-details{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:5vh}
 .detail{background:var(--soft);border-radius:17px;padding:24px}
@@ -40,8 +40,8 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
 .takeaway h2{font-size:clamp(1.15rem,1.8vw,1.5rem);line-height:1.2;margin:0 0 10px}
 .takeaway p{font-size:clamp(.98rem,1.3vw,1.12rem);font-style:italic;color:var(--muted);line-height:1.45;margin:0}
 .controls{position:fixed;right:22px;bottom:18px;display:flex;gap:8px;z-index:5}
-.controls a{background:#fff;color:#252729;text-decoration:none;border-radius:999px;padding:10px 15px;font-weight:700;box-shadow:0 2px 12px #0002}
-.controls a:hover{background:#e5ebfa}
+.controls button{background:#fff;color:#252729;border:0;border-radius:999px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 12px #0002}
+.controls button:hover{background:#e5ebfa}
 @media(max-width:760px){
  .slide{padding:34px 22px 80px;min-height:100svh}
  .topline{align-items:flex-start;flex-direction:column;gap:9px;margin-bottom:30px}
@@ -67,15 +67,15 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
    <article class="prompt"><h2>What “fixed” looks like</h2><p>Daywell brings weekly planning, sleep scheduling, and a caffeine log together. It helps users understand how caffeine may affect their sleep and daily activities, so they can make more informed decisions about their routines.</p></article>
   </div>
   <div class="cards">
-   <a class="nav-card solution" href="#solution"><div class="card-kicker">Card 1</div><h2>The solution →</h2><p>Open the live Daywell planner and see the features working.</p></a>
-   <a class="nav-card takeaways" href="#takeaways"><div class="card-kicker">Card 2</div><h2>Takeaways →</h2><p>What I learned while building the project, and what was most challenging.</p></a>
+   <button class="nav-card solution" type="button" data-target="solution"><div class="card-kicker">Card 1</div><h2>The solution →</h2><p>Open the live Daywell planner and see the features working.</p></button>
+   <button class="nav-card takeaways" type="button" data-target="takeaways"><div class="card-kicker">Card 2</div><h2>Takeaways →</h2><p>What I learned while building the project, and what was most challenging.</p></button>
   </div>
  </div>
 </section>
 <section class="slide app-slide" id="solution" aria-label="The solution">
  <header class="topline"><h1>The solution</h1><div class="name">BMIS 235 Final Project</div></header>
  <iframe class="app-frame" src="planner.html?v=cream-royal-blue" title="Daywell interactive planner" loading="eager"></iframe>
- <a class="back-home" href="#home">← Back to home</a>
+ <button class="back-home" type="button" data-target="home">← Back to home</button>
 </section>
 <section class="slide" id="takeaways" aria-label="Takeaways">
  <header class="topline"><h1>Takeaways</h1><div class="name">BMIS 235 Final Project</div></header>
@@ -86,6 +86,15 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
  </div>
  <a class="back-home" href="#home">← Back to home</a>
 </section>
-<nav class="controls" aria-label="Slide navigation"><a href="#home">Home</a><a href="#solution">Solution</a><a href="#takeaways">Takeaways</a></nav>
+<nav class="controls" aria-label="Slide navigation"><button type="button" data-target="home">Home</button><button type="button" data-target="solution">Solution</button><button type="button" data-target="takeaways">Takeaways</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+function showSlide(id){
+  slides.forEach(slide=>{const active=slide.id===id;slide.classList.toggle('active',active);slide.setAttribute('aria-hidden',String(!active));});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>showSlide(button.dataset.target)));
+showSlide('home');
+</script>
 </body>
 </html>
