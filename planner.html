@@ -110,7 +110,7 @@ function updateCaffeineFeedback(){
  feedback.innerHTML="";chart.innerHTML="";activityImpact.innerHTML="";
  if(!drinks.length){
   chart.innerHTML='<div class="empty">Log a drink to see its timing on the chart.</div>';
-  activityImpact.innerHTML='<div class="empty">Add activities and log a drink to see possible activity-related notices.</div>';
+  activityImpact.innerHTML='<div class="empty">Log a drink to see possible notices for scheduled activities and sleep.</div>';
   return;
  }
  const todayDrinks=drinks.filter(d=>d.date===localDateString());
