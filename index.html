@@ -24,6 +24,7 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
 .nav-card:hover{transform:translateY(-3px);filter:brightness(1.06)}
 .nav-card.solution{background:var(--accent)}
 .nav-card.takeaways{background:var(--accent)}
+.nav-card.did-work{background:#31558e}
 .card-kicker{font-size:1.1rem;font-weight:700;opacity:.88}
 .nav-card h2{font-size:clamp(1.65rem,2.8vw,2.35rem);line-height:1.08;margin:9px 0}
 .nav-card p{font-size:clamp(.95rem,1.35vw,1.1rem);line-height:1.4;margin:0;max-width:440px;opacity:.92}
@@ -69,6 +70,7 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
   <div class="cards">
    <button class="nav-card solution" type="button" data-target="solution"><div class="card-kicker">Card 1</div><h2>The solution →</h2><p>Open the live Daywell planner and see the features working.</p></button>
    <button class="nav-card takeaways" type="button" data-target="takeaways"><div class="card-kicker">Card 2</div><h2>Takeaways →</h2><p>What I learned while building the project, and what was most challenging.</p></button>
+   <button class="nav-card did-work" type="button" data-target="did-work"><div class="card-kicker">Card 3</div><h2>Did it work? →</h2><p>What friends found when they tried the rough draft, and what I learned from their feedback.</p></button>
   </div>
  </div>
 </section>
@@ -86,7 +88,17 @@ h1{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.055em;line-height:1;margin:
  </div>
  <button class="back-home" type="button" data-target="home">← Back to home</button>
 </section>
-<nav class="controls" aria-label="Slide navigation"><button type="button" data-target="home">Home</button><button type="button" data-target="solution">Solution</button><button type="button" data-target="takeaways">Takeaways</button></nav>
+<section class="slide" id="did-work" aria-label="Did it work?">
+ <header class="topline"><h1>Did it work?</h1><div class="name">BMIS 235 Final Project</div></header>
+ <div class="takeaway-grid">
+  <article class="takeaway"><h2>What I tested</h2><p>I shared a rough draft with friends and asked them to try it. Their feedback helped me catch common technical issues before presenting the project.</p></article>
+  <article class="takeaway"><h2>What I learned</h2><p>One question was, “Why not just ask AI?” That made me think about Daywell’s purpose: it keeps a weekly plan, sleep schedule, and caffeine log together, so people can look at timing in their own context. Friends also noticed possible effects of caffeine timing that are easy to overlook.</p></article>
+  <article class="takeaway"><h2>What changed</h2><p>I fixed the technical issues I found in the rough draft and used the feedback to explain Daywell more clearly: it is a planning and awareness tool, not an AI chatbot or a way to predict exactly how caffeine will affect someone.</p></article>
+ </div>
+ <p class="body-copy secondary">This was informal peer feedback. It helped me improve the project and clarify its purpose, but it does not prove medical or individual accuracy.</p>
+ <button class="back-home" type="button" data-target="home">← Back to home</button>
+</section>
+<nav class="controls" aria-label="Slide navigation"><button type="button" data-target="home">Home</button><button type="button" data-target="solution">Solution</button><button type="button" data-target="takeaways">Takeaways</button><button type="button" data-target="did-work">Did it work?</button></nav>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 function showSlide(id){
